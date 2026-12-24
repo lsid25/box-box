@@ -1,0 +1,12 @@
+{
+  "name": "box-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A computer you can hand to someone while it's still running",
+  "author": "Siddiq Mohamed",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/test.js",
+    "build": "node tools/assemble.js && node tools/train.js"
+  }
+}

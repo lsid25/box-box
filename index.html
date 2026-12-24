@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Box Box</title>
+<meta name="claude:search" content="Sid’s page: a portrait made of square pixels that pours into a cartoon computer as you scroll, then a racing game on a tiny virtual machine you can move between two computers mid-race, unplug, or freeze into a link or QR code. Deep red page with cream text and floating windows. Also: live migration demo, CHIP-8 emulator, personal site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A running virtual machine you can move between computers, or send to someone as a link.">
+<meta property="og:title" content="Box Box">
+<meta property="og:image" content="https://lsid25.github.io/box-box/docs/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="A running virtual machine you can move between computers, or send to someone as a link.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=NTR&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="circuit" aria-hidden="true">
+  <path class="kerbs" data-track/><path class="edge" data-track/><path class="road" data-track/><path class="line" data-track/>
+  <g id="finish"></g>
+  <path id="racer" shape-rendering="crispEdges" d="M-20 -15h10v6h-10zM4 -15h10v6h-10zM-20 9h10v6h-10zM4 9h10v6h-10zM-18 -6h36v12h-36zM18 -3h6v6h-6z"/>
+</svg>
+
+<div class="stage" id="stage">
+<canvas id="pixels" aria-hidden="true"></canvas>
+
+<header class="hello" id="hello">
+
+  <nav class="wrap" aria-label="Page">
+    <a href="#race">Race</a>
+    <a href="#how">How it works</a>
+    <a href="#built">Built</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="wrap greeting">
+    <h1>Hi, I’m Sid.</h1>
+    <p>I like Formula 1, early-2000s tech and running computers inside other computers.</p>
+    <p>This one does pit stops.</p>
+    <div class="buttons">
+      <a class="button main" href="#race">Take the wheel</a>
+      <a class="button" href="https://www.linkedin.com/in/siddiq-lal-moham/">Say hi</a>
+    </div>
+  </div>
+
+  <div id="portrait" role="img" aria-label="Portrait of Sid drawn in square pixels"></div>
+
+  <div class="window w-memory" data-depth="1.5">
+    <div class="bar">memory</div>
+    <canvas id="live-memory" width="64" height="24" role="img" aria-label="Live view of the machine’s memory"></canvas>
+  </div>
+  <div class="window w-code" data-depth="0.8">
+    <div class="bar">race.asm</div>
+<pre>CALL rivals
+CALL car
+SE VF,0   ; any overlap
+JP crash  ; is a crash</pre>
+  </div>
+  <div class="window w-cpu" data-depth="2.3">
+    <div class="bar">processor</div>
+    <pre id="live-cpu">PC 200  I 000</pre>
+  </div>
+  <svg class="tyre" data-depth="3" data-roll viewBox="-60 -60 120 120" aria-hidden="true"><circle r="58" fill="#1c070a"/><circle r="45" fill="none" stroke="#ffcf33" stroke-width="6" stroke-dasharray="100 41.4"/><circle r="31" fill="#e8c4b2"/><path d="M0-31V31M-31 0H31M-22-22 22 22M22-22-22 22" stroke="#1c070a" stroke-width="6"/><circle r="8" fill="#5c0a17"/></svg>
+</header>
+
+<section class="race" id="race">
+  <div class="wrap intro">
+    <h2 class="title">Box Box</h2>
+    <p>A running virtual machine you can move between computers, or send to someone as a link.</p>
+  </div>
+  <div class="lane" id="lane">
+    <div class="kerb" data-slide></div>
+    <div class="pit" id="pit">
+      <div class="box" id="box0">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="smoke" cx="150" cy="40" r="26"/><circle class="smoke" cx="205" cy="30" r="32"/><circle class="smoke" cx="255" cy="42" r="24"/>
+          <path d="M120 60V26M280 60V26" stroke="#1c070a" stroke-width="12"/>
+          <rect x="66" y="10" width="268" height="20" rx="4" fill="#a81420"/>
+          <path d="M58 4h14v38H58zM328 4h14v38h-14z" fill="#1c070a"/>
+          <rect x="20" y="262" width="80" height="122" rx="26" fill="#1c070a"/>
+          <path d="M20 296h80M20 354h80" stroke="#fff1d6" stroke-width="5"/>
+          <rect x="300" y="262" width="80" height="122" rx="26" fill="#1c070a"/>
+          <path d="M300 296h80M300 354h80" stroke="#fff1d6" stroke-width="5"/>
+          <path d="M62 50Q200 34 338 50Q374 55 377 100Q384 210 368 300Q360 346 316 350Q200 360 84 350Q40 346 32 300Q16 210 23 100Q26 55 62 50Z" fill="#d3222f"/>
+          <path d="M23 268Q200 286 377 268Q374 285 368 300Q360 346 316 350Q200 360 84 350Q40 346 32 300Q26 285 23 268Z" fill="#a81420"/>
+          <rect x="50" y="66" width="300" height="236" rx="22" fill="#fff1d6"/>
+          <rect x="63" y="75" width="274" height="209" rx="12" fill="#160609"/>
+          <circle class="led" cx="78" cy="325" r="8"/>
+          <g fill="#1c070a" opacity=".45"><rect x="112" y="320" width="120" height="10" rx="5"/><circle cx="270" cy="325" r="5"/><circle cx="288" cy="325" r="5"/><circle cx="306" cy="325" r="5"/><circle cx="324" cy="325" r="5"/></g>
+        </svg>
+        <div class="screen">
+          <canvas width="128" height="96" role="img" aria-label="Screen of box A"></canvas>
+          <span class="off">Empty</span>
+        </div>
+        <button class="main" id="resume" hidden>Keep racing</button>
+        <p class="name">Box A</p>
+      </div>
+      <div class="box" id="box1">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="smoke" cx="150" cy="40" r="26"/><circle class="smoke" cx="205" cy="30" r="32"/><circle class="smoke" cx="255" cy="42" r="24"/>
+          <path d="M120 60V26M280 60V26" stroke="#1c070a" stroke-width="12"/>
+          <rect x="66" y="10" width="268" height="20" rx="4" fill="#c98f0c"/>
+          <path d="M58 4h14v38H58zM328 4h14v38h-14z" fill="#1c070a"/>
+          <rect x="20" y="262" width="80" height="122" rx="26" fill="#1c070a"/>
+          <path d="M20 296h80M20 354h80" stroke="#fff1d6" stroke-width="5"/>
+          <rect x="300" y="262" width="80" height="122" rx="26" fill="#1c070a"/>
+          <path d="M300 296h80M300 354h80" stroke="#fff1d6" stroke-width="5"/>
+          <path d="M62 50Q200 34 338 50Q374 55 377 100Q384 210 368 300Q360 346 316 350Q200 360 84 350Q40 346 32 300Q16 210 23 100Q26 55 62 50Z" fill="#f2b51f"/>
+          <path d="M23 268Q200 286 377 268Q374 285 368 300Q360 346 316 350Q200 360 84 350Q40 346 32 300Q26 285 23 268Z" fill="#c98f0c"/>
+          <rect x="50" y="66" width="300" height="236" rx="22" fill="#fff1d6"/>
+          <rect x="63" y="75" width="274" height="209" rx="12" fill="#160609"/>
+          <circle class="led" cx="78" cy="325" r="8"/>
+          <g fill="#1c070a" opacity=".45"><rect x="112" y="320" width="120" height="10" rx="5"/><circle cx="270" cy="325" r="5"/><circle cx="288" cy="325" r="5"/><circle cx="306" cy="325" r="5"/><circle cx="324" cy="325" r="5"/></g>
+        </svg>
+        <div class="screen">
+          <canvas width="128" height="96" role="img" aria-label="Screen of box B"></canvas>
+          <span class="off">Empty</span>
+        </div>
+        <p class="name">Box B</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="frozen" hidden>
+    <div class="ticket">
+      <div id="qr"></div>
+      <div>
+        <h2>Frozen</h2>
+        <p>The machine is off this page now. Its memory, screen and place in the race are all in the link, and opening it on any device starts it from here.</p>
+        <input id="link" readonly aria-label="Link containing the machine">
+        <div class="buttons">
+          <button class="main" id="copy">Copy link</button>
+          <button id="unfreeze">Bring it back here</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="controls">
+  <div class="wrap">
+    <div class="clock"><b id="time">0.0000 s</b><span id="caption">F1’s fastest stop is 1.80 s</span></div>
+    <p id="say" aria-live="polite">The autopilot is driving. Press up or down to take over.</p>
+    <div class="drive">
+      <button id="up" aria-label="Steer up">▲</button>
+      <button id="down" aria-label="Steer down">▼</button>
+      <span>Arrow keys or W and S work too. Score is cars passed, best is on the right.</span>
+    </div>
+    <div class="buttons">
+      <button class="main" id="move">Box, box</button>
+      <button id="kill">Unplug it</button>
+      <button id="repeat">40 stops</button>
+      <button id="freeze">Freeze to a link</button>
+    </div>
+    <label for="paste">Got a frozen link? <input id="paste" autocomplete="off" spellcheck="false" placeholder="Paste it here"></label>
+  </div>
+</section>
+
+<section class="snapshot" id="snapshot">
+  <div class="wrap">
+    <div class="stack" id="stack" aria-hidden="true">
+      <div class="sheet" data-sheet="0"><b>Time and move count</b><span data-copy="0"></span></div>
+      <div class="sheet" data-sheet="1"><b>Checksum</b><span data-copy="1"></span></div>
+      <div class="sheet" data-sheet="2"><b>Processor</b><pre id="sheet-cpu"></pre></div>
+      <div class="sheet" data-sheet="3"><canvas id="sheet-memory" width="96" height="42"></canvas></div>
+      <div class="sheet" data-sheet="4"><canvas id="sheet-screen" width="128" height="64"></canvas></div>
+    </div>
+    <div>
+      <h2>The whole thing is <span id="size">0</span> bytes</h2>
+      <p>That’s how much has to be sent to move the machine right now. Both sides already have the game and a table of what the machine usually looks like, so only the differences go across.</p>
+      <dl id="sections">
+        <div data-part="4"><dt>Screen</dt><dd class="count"></dd><dd class="hex"></dd></div>
+        <div data-part="3"><dt>Changed memory</dt><dd class="count"></dd><dd class="hex"></dd></div>
+        <div data-part="2"><dt>Processor</dt><dd class="count"></dd><dd class="hex"></dd></div>
+        <div data-part="1"><dt>Checksum</dt><dd class="count"></dd><dd class="hex"></dd></div>
+        <div data-part="0"><dt>Time and move count</dt><dd class="count"></dd><dd class="hex"></dd></div>
+      </dl>
+      <p class="note">The strip at the bottom of the game screen is all 4,096 bytes of memory. Yellow means it has changed since power-on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="small">
+  <div class="wrap">
+    <div>
+      <h2>Getting it that small</h2>
+      <p>Each square is one byte. All of them together are the machine written out in full, about 4,400.</p>
+      <p>Leaving out everything that matches the starting image got it down to <b class="cream">around 170</b>. That worked until the links broke: claude.ai cuts off anything past 128 characters, and these were about 230.</p>
+      <p>So the machine was made to play 30 races and keep count of what usually comes next, pixel by pixel. Now only the surprises get stored, which is <b class="yellow">about 38</b>.</p>
+    </div>
+    <canvas id="squares" role="img" aria-label="About 4,400 small squares. 170 are cream and 38 of those are yellow."></canvas>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ul>
+      <li><canvas class="cartoon" data-cartoon="move" width="64" height="26" aria-hidden="true"></canvas><div><h3>Box, box</h3><p>Live migration. One box stops the machine and sends its state to the other, which checks it against the checksum and runs the next instruction. The clock shows the gap between the two.</p></div></li>
+      <li><canvas class="cartoon" data-cartoon="kill" width="64" height="26" aria-hidden="true"></canvas><div><h3>Unplug it</h3><p>Failover. The thread running the machine is killed without warning. When its frames stop coming, the other box starts from the last checkpoint. Those are taken four times a second, so at most a quarter of a second is lost.</p></div></li>
+      <li><canvas class="cartoon" data-cartoon="test" width="64" height="26" aria-hidden="true"></canvas><div><h3>40 stops</h3><p>A test. After 40 moves, the same race is replayed with the same key presses on a machine that stayed put, and the two final states are compared.</p></div></li>
+      <li><canvas class="cartoon" data-cartoon="link" width="64" height="26" aria-hidden="true"></canvas><div><h3>Freeze to a link</h3><p>Suspend and resume. The state is compressed and written into the part of the link after the #, which browsers never send to the server.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="built" id="built">
+  <div class="wrap">
+    <h2>Other things I’ve built</h2>
+    <p class="hint">Drawn in pixels. <span class="point">Point at one</span><span class="tap">Tap one</span> to see the real photo.</p>
+    <figure class="first" data-drift="0.5">
+      <button class="photo" data-photo="uno" aria-pressed="false" aria-label="An Elegoo Uno board wired to a small screen on a breadboard. Press to see the real photo."><img width="1100" height="912" alt=""><canvas></canvas></button>
+      <figcaption>An Elegoo Uno reading the room and putting it on a little screen. 24.9 degrees and 41% humidity when I took this.</figcaption>
+    </figure>
+    <figure class="second" data-drift="-1">
+      <button class="photo" data-photo="seneca" aria-pressed="false" aria-label="A laptop showing the NRG Renter Equity Tool next to its code. Press to see the real photo."><img width="1100" height="823" alt=""><canvas></canvas></button>
+      <figcaption>NRG, from the 2026 Seneca Hackathon, my first one. Three of us built it to show utilities where high costs for renters and missed energy upgrades overlap.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <p>When my mom took my phone away, I used to run BlueStacks on our Windows 7 PC so I could keep playing Clash of Clans. Virtualization is still my favourite thing in tech.</p>
+      <p>The machine here is a CHIP-8, a design from the 1970s. The racing game is 423 bytes of assembly written for it, and nothing in the game knows about being paused or moved. The two boxes are separate threads in this tab. A phone that opens a frozen link is a separate device.</p>
+    </div>
+    <div class="nest" id="nest" role="img" aria-label="The race running on a phone, inside a window, inside a computer">
+      <div class="monitor"><div class="inside" data-nest="1">
+        <div class="window"><div class="bar">my phone</div><div class="inside" data-nest="2">
+          <div class="phone"><canvas id="nest-screen" width="128" height="64"></canvas></div>
+        </div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap timing">
+    <button class="photo" data-photo="watch" aria-pressed="false" aria-label="A black Casio G-Shock watch. Press to see the real photo."><img width="520" height="530" alt=""><canvas></canvas></button>
+    <p id="lap"></p>
+  </div>
+  <div class="wrap"><span>Siddiq Mohamed, Toronto</span></div>
+</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vm.js"></script>
+<script src="model.js"></script>
+<script src="portrait.js"></script>
+<script src="photos.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
